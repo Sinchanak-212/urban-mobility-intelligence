@@ -1,3 +1,4 @@
+from pathlib import Path
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     col, when, lit, concat_ws, date_format,
@@ -8,7 +9,8 @@ from pyspark.sql.functions import (
 HDFS_BASE = "hdfs://localhost:9000/user/sinchu/urban-mobility"
 
 RAW_PATH = f"{HDFS_BASE}/raw/nyc_tlc/"
-ZONE_PATH = "file:///mnt/f/urban-mobility-intelligence/data/reference/taxi_zone_lookup.csv"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+ZONE_PATH = (PROJECT_ROOT / "data" / "reference" / "taxi_zone_lookup.csv").as_uri()
 
 CLEAN_PATH = f"{HDFS_BASE}/processed/diagnostic_dst_v2/cleaned_trips"
 REJECTED_PATH = f"{HDFS_BASE}/processed/diagnostic_dst_v2/rejected_trips"
