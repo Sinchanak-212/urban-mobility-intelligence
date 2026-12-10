@@ -121,3 +121,18 @@
 .radar-ring {
   animation: radar-pulse 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
+
+@keyframes route-flow-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.route-flow-animated {
+  stroke-dasharray: 8 10;
+  animation: route-flow-dash 1.8s linear infinite;
+}
+
+.demand-bubble-glow {
+  transition: r 0.25s ease, fill-opacity 0.25s ease, stroke-width 0.2s ease;
+}
