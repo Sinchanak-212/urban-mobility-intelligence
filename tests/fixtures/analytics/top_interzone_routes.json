@@ -1,0 +1,79 @@
+[
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "JFK Airport",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Midtown Center",
+    "total_trips": 145
+  },
+  {
+    "pickup_borough": "Brooklyn",
+    "pickup_zone": "Williamsburg (North Side)",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "East Village",
+    "total_trips": 115
+  },
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "LaGuardia Airport",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Upper East Side South",
+    "total_trips": 105
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Times Sq/Theatre District",
+    "dropoff_borough": "Brooklyn",
+    "dropoff_zone": "Downtown Brooklyn/MetroTech",
+    "total_trips": 92
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Penn Station/Madison Sq West",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Financial District North",
+    "total_trips": 86
+  },
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "JFK Airport",
+    "dropoff_borough": "Brooklyn",
+    "dropoff_zone": "Downtown Brooklyn/MetroTech",
+    "total_trips": 78
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Upper East Side North",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Midtown Center",
+    "total_trips": 72
+  },
+  {
+    "pickup_borough": "Brooklyn",
+    "pickup_zone": "Downtown Brooklyn/MetroTech",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Penn Station/Madison Sq West",
+    "total_trips": 64
+  },
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "Astoria",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Upper East Side South",
+    "total_trips": 58
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "East Village",
+    "dropoff_borough": "Brooklyn",
+    "dropoff_zone": "Williamsburg (North Side)",
+    "total_trips": 54
+  },
+  {
+    "pickup_borough": "Bronx",
+    "pickup_zone": "Fordham South",
+    "dropoff_borough": "Manhattan",
+    "dropoff_zone": "Upper East Side North",
+    "total_trips": 46
+  }
+]

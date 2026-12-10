@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -13,11 +14,11 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-],
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -25,11 +26,15 @@ app.add_middleware(
 
 # Locate the project root and analytics output directory
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ANALYTICS_DIR = PROJECT_ROOT / "data" / "outputs" / "analytics"
+DEFAULT_ANALYTICS_DIR = PROJECT_ROOT / "data" / "outputs" / "analytics"
+
+
+def get_analytics_dir() -> Path:
+    return Path(os.environ.get("UMI_ANALYTICS_DIR", str(DEFAULT_ANALYTICS_DIR)))
 
 
 def load_analytics(filename: str):
-    file_path = ANALYTICS_DIR / filename
+    file_path = get_analytics_dir() / filename
 
     if not file_path.exists():
         raise HTTPException(
@@ -53,8 +58,14 @@ def root():
 
 
 @app.get("/health")
+@app.get("/api/health")
 def health_check():
-    return {"status": "healthy"}
+    analytics_dir = get_analytics_dir()
+    return {
+        "status": "healthy",
+        "analytics_dir": str(analytics_dir),
+        "analytics_dir_exists": analytics_dir.exists(),
+    }
 
 
 @app.get("/api/overview")

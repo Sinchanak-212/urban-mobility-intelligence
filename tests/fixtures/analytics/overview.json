@@ -1,0 +1,6 @@
+{
+  "total_trips": 100000,
+  "dataset": "NYC TLC HVFHV (Test Fixture)",
+  "period": "January 2025",
+  "generated_at": "2026-12-10T00:00:00+00:00"
+}

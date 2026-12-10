@@ -119,18 +119,18 @@ export const Navbar = ({ onOpenSidebar }) => {
         <div
           title={
             backendStatus.online
-              ? 'FastAPI Spark Backend: Connected'
-              : 'FastAPI Backend: Offline (Operating on Mock Demonstration Pipeline)'
+              ? 'FastAPI Backend: Connected'
+              : backendStatus.message || 'FastAPI Backend: Offline'
           }
           className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/60 border border-slate-800/80 text-[11px] text-slate-400 font-mono"
         >
           <span
             className={`w-2 h-2 rounded-full ${
-              backendStatus.online ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+              backendStatus.online ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'
             }`}
           />
           <span className="truncate max-w-[110px]">
-            {backendStatus.online ? 'Spark Online' : 'Spark Standby'}
+            {backendStatus.online ? 'API Online' : 'API Offline'}
           </span>
         </div>
       </div>

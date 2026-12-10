@@ -29,6 +29,7 @@ export const Overview = () => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -67,14 +68,14 @@ export const Overview = () => {
     return () => {
       isMounted = false;
     };
-  }, [dateRange, borough, provider, refreshKey]);
+  }, [dateRange, borough, provider, refreshKey, retryKey]);
 
   if (isLoading && !data) {
     return <Loading message="Loading January 2025 mobility analytics..." />;
   }
 
   if (error && !data) {
-    return <ErrorState message={error} onRetry={() => window.location.reload()} />;
+    return <ErrorState message={error} onRetry={() => setRetryKey((k) => k + 1)} />;
   }
 
   if (!data) return null;
@@ -118,8 +119,8 @@ export const Overview = () => {
 
         <KPICard
           title="Total Trips"
-          value={formatNumber(overview.total_trips)}
-          subtitle="January 2025 trip records"
+          value={formatNumber(overview?.total_trips)}
+          subtitle={`${overview?.period || 'January 2025'} trip records`}
           icon={Car}
           accentColor="cyan"
           tooltip="Total records in the NYC TLC HVFHV dataset."
@@ -127,25 +128,25 @@ export const Overview = () => {
 
         <KPICard
           title="Average Distance"
-          value={Number(behaviour.average_distance_miles).toFixed(2)}
-          unit="miles"
-          subtitle={`Median: ${Number(behaviour.median_distance_miles).toFixed(2)} miles`}
+          value={behaviour ? Number(behaviour.average_distance_miles).toFixed(2) : 'Not available'}
+          unit={behaviour ? 'miles' : ''}
+          subtitle={behaviour ? `Median: ${Number(behaviour.median_distance_miles).toFixed(2)} miles` : 'Summary unavailable'}
           icon={MapPin}
           accentColor="blue"
         />
 
         <KPICard
           title="Average Duration"
-          value={Number(behaviour.average_duration_minutes).toFixed(2)}
-          unit="minutes"
-          subtitle={`Median: ${Number(behaviour.median_duration_minutes).toFixed(2)} minutes`}
+          value={behaviour ? Number(behaviour.average_duration_minutes).toFixed(2) : 'Not available'}
+          unit={behaviour ? 'minutes' : ''}
+          subtitle={behaviour ? `Median: ${Number(behaviour.median_duration_minutes).toFixed(2)} minutes` : 'Summary unavailable'}
           icon={Clock}
           accentColor="indigo"
         />
 
         <KPICard
           title="Valid Trips"
-          value={formatNumber(behaviour.valid_trips)}
+          value={behaviour ? formatNumber(behaviour.valid_trips) : 'Not available'}
           subtitle="Records used for travel statistics"
           icon={Route}
           accentColor="emerald"
@@ -159,7 +160,7 @@ export const Overview = () => {
         <div className="lg:col-span-2">
           <ChartCard
             title="Daily Trip Volume"
-            subtitle="Trip distribution by day of the week — January 2025"
+            subtitle={`Trip distribution by day of the week — ${overview?.period || 'January 2025'}`}
             icon={BarChart2}
             badge={<Badge variant="primary" size="xs">Spark SQL Analytics</Badge>}
           >
@@ -215,7 +216,7 @@ export const Overview = () => {
           <h3 className="text-base font-semibold text-slate-100">
             Dataset Insights
           </h3>
-          <Badge variant="indigo" size="xs">January 2025</Badge>
+          <Badge variant="indigo" size="xs">{overview?.period || 'January 2025'}</Badge>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -244,15 +245,17 @@ export const Overview = () => {
             </div>
           )}
 
-          <div className="rounded-xl bg-slate-900/60 border border-slate-800 p-4">
-            <Badge variant="success" size="xs">Average Trip Distance</Badge>
-            <h4 className="text-lg font-bold text-white mt-2">
-              {Number(behaviour.average_distance_miles).toFixed(2)} miles
-            </h4>
-            <p className="text-sm text-slate-400 mt-1">
-              Median distance: {Number(behaviour.median_distance_miles).toFixed(2)} miles
-            </p>
-          </div>
+          {behaviour && (
+            <div className="rounded-xl bg-slate-900/60 border border-slate-800 p-4">
+              <Badge variant="success" size="xs">Average Trip Distance</Badge>
+              <h4 className="text-lg font-bold text-white mt-2">
+                {Number(behaviour.average_distance_miles).toFixed(2)} miles
+              </h4>
+              <p className="text-sm text-slate-400 mt-1">
+                Median distance: {Number(behaviour.median_distance_miles).toFixed(2)} miles
+              </p>
+            </div>
+          )}
 
         </div>
       </div>

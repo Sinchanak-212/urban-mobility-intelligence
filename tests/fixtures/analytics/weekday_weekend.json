@@ -1,0 +1,14 @@
+[
+  {
+    "day_type": "Weekday",
+    "total_trips": 70000,
+    "number_of_days": 23,
+    "average_trips_per_day": 3043.0
+  },
+  {
+    "day_type": "Weekend",
+    "total_trips": 30000,
+    "number_of_days": 8,
+    "average_trips_per_day": 3750.0
+  }
+]

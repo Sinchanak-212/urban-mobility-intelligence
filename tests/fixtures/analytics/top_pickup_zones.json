@@ -1,0 +1,77 @@
+[
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "JFK Airport",
+    "total_pickups": 620
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Times Sq/Theatre District",
+    "total_pickups": 540
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Midtown Center",
+    "total_pickups": 510
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Upper East Side South",
+    "total_pickups": 480
+  },
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "LaGuardia Airport",
+    "total_pickups": 450
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Penn Station/Madison Sq West",
+    "total_pickups": 420
+  },
+  {
+    "pickup_borough": "Brooklyn",
+    "pickup_zone": "Williamsburg (North Side)",
+    "total_pickups": 390
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "East Village",
+    "total_pickups": 360
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Upper East Side North",
+    "total_pickups": 340
+  },
+  {
+    "pickup_borough": "Brooklyn",
+    "pickup_zone": "Downtown Brooklyn/MetroTech",
+    "total_pickups": 320
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Union Sq",
+    "total_pickups": 305
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "West Village",
+    "total_pickups": 290
+  },
+  {
+    "pickup_borough": "Manhattan",
+    "pickup_zone": "Financial District North",
+    "total_pickups": 275
+  },
+  {
+    "pickup_borough": "Queens",
+    "pickup_zone": "Astoria",
+    "total_pickups": 250
+  },
+  {
+    "pickup_borough": "Bronx",
+    "pickup_zone": "Fordham South",
+    "total_pickups": 195
+  }
+]

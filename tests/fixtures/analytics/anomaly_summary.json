@@ -1,0 +1,12 @@
+{
+  "total_trips": 100000,
+  "unique_anomaly_records": 500,
+  "anomaly_percentage": 0.5,
+  "reason_counts": {
+    "Invalid distance": 180,
+    "Invalid duration": 120,
+    "Negative fare": 95,
+    "Request after pickup": 140,
+    "Dropoff before pickup": 35
+  }
+}

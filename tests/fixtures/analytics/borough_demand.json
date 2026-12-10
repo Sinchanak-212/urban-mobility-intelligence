@@ -1,0 +1,27 @@
+[
+  {
+    "pickup_borough": "Manhattan",
+    "total_trips": 48000,
+    "percentage": 48.0
+  },
+  {
+    "pickup_borough": "Brooklyn",
+    "total_trips": 24000,
+    "percentage": 24.0
+  },
+  {
+    "pickup_borough": "Queens",
+    "total_trips": 19000,
+    "percentage": 19.0
+  },
+  {
+    "pickup_borough": "Bronx",
+    "total_trips": 7500,
+    "percentage": 7.5
+  },
+  {
+    "pickup_borough": "Staten Island",
+    "total_trips": 1500,
+    "percentage": 1.5
+  }
+]

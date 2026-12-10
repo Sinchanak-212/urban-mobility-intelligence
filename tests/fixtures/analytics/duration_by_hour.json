@@ -1,0 +1,146 @@
+[
+  {
+    "pickup_hour": 0,
+    "total_trips": 1490,
+    "avg_duration_minutes": 16.5,
+    "avg_distance_miles": 4.1
+  },
+  {
+    "pickup_hour": 1,
+    "total_trips": 1730,
+    "avg_duration_minutes": 17.6,
+    "avg_distance_miles": 4.45
+  },
+  {
+    "pickup_hour": 2,
+    "total_trips": 1970,
+    "avg_duration_minutes": 18.7,
+    "avg_distance_miles": 4.8
+  },
+  {
+    "pickup_hour": 3,
+    "total_trips": 2210,
+    "avg_duration_minutes": 19.8,
+    "avg_distance_miles": 5.15
+  },
+  {
+    "pickup_hour": 4,
+    "total_trips": 2450,
+    "avg_duration_minutes": 20.9,
+    "avg_distance_miles": 5.5
+  },
+  {
+    "pickup_hour": 5,
+    "total_trips": 2690,
+    "avg_duration_minutes": 22.0,
+    "avg_distance_miles": 4.1
+  },
+  {
+    "pickup_hour": 6,
+    "total_trips": 2930,
+    "avg_duration_minutes": 23.1,
+    "avg_distance_miles": 4.45
+  },
+  {
+    "pickup_hour": 7,
+    "total_trips": 3170,
+    "avg_duration_minutes": 24.2,
+    "avg_distance_miles": 4.8
+  },
+  {
+    "pickup_hour": 8,
+    "total_trips": 3410,
+    "avg_duration_minutes": 16.5,
+    "avg_distance_miles": 5.15
+  },
+  {
+    "pickup_hour": 9,
+    "total_trips": 3650,
+    "avg_duration_minutes": 17.6,
+    "avg_distance_miles": 5.5
+  },
+  {
+    "pickup_hour": 10,
+    "total_trips": 3890,
+    "avg_duration_minutes": 18.7,
+    "avg_distance_miles": 4.1
+  },
+  {
+    "pickup_hour": 11,
+    "total_trips": 4130,
+    "avg_duration_minutes": 19.8,
+    "avg_distance_miles": 4.45
+  },
+  {
+    "pickup_hour": 12,
+    "total_trips": 4370,
+    "avg_duration_minutes": 20.9,
+    "avg_distance_miles": 4.8
+  },
+  {
+    "pickup_hour": 13,
+    "total_trips": 4610,
+    "avg_duration_minutes": 22.0,
+    "avg_distance_miles": 5.15
+  },
+  {
+    "pickup_hour": 14,
+    "total_trips": 4850,
+    "avg_duration_minutes": 23.1,
+    "avg_distance_miles": 5.5
+  },
+  {
+    "pickup_hour": 15,
+    "total_trips": 5090,
+    "avg_duration_minutes": 24.2,
+    "avg_distance_miles": 4.1
+  },
+  {
+    "pickup_hour": 16,
+    "total_trips": 5330,
+    "avg_duration_minutes": 16.5,
+    "avg_distance_miles": 4.45
+  },
+  {
+    "pickup_hour": 17,
+    "total_trips": 5570,
+    "avg_duration_minutes": 17.6,
+    "avg_distance_miles": 4.8
+  },
+  {
+    "pickup_hour": 18,
+    "total_trips": 5810,
+    "avg_duration_minutes": 18.7,
+    "avg_distance_miles": 5.15
+  },
+  {
+    "pickup_hour": 19,
+    "total_trips": 6050,
+    "avg_duration_minutes": 19.8,
+    "avg_distance_miles": 5.5
+  },
+  {
+    "pickup_hour": 20,
+    "total_trips": 6290,
+    "avg_duration_minutes": 20.9,
+    "avg_distance_miles": 4.1
+  },
+  {
+    "pickup_hour": 21,
+    "total_trips": 6530,
+    "avg_duration_minutes": 22.0,
+    "avg_distance_miles": 4.45
+  },
+  {
+    "pickup_hour": 22,
+    "total_trips": 6770,
+    "avg_duration_minutes": 23.1,
+    "avg_distance_miles": 4.8
+  },
+  {
+    "pickup_hour": 23,
+    "total_trips": 7010,
+    "avg_duration_minutes": 24.2,
+    "avg_distance_miles": 5.15
+  }
+]

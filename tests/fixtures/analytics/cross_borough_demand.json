@@ -1,0 +1,25 @@
+{
+  "total_cross_borough_trips": 28500,
+  "flows": [
+    {
+      "pickup_borough": "Brooklyn",
+      "dropoff_borough": "Manhattan",
+      "total_trips": 8500
+    },
+    {
+      "pickup_borough": "Manhattan",
+      "dropoff_borough": "Brooklyn",
+      "total_trips": 7900
+    },
+    {
+      "pickup_borough": "Queens",
+      "dropoff_borough": "Manhattan",
+      "total_trips": 6400
+    },
+    {
+      "pickup_borough": "Manhattan",
+      "dropoff_borough": "Queens",
+      "total_trips": 5700
+    }
+  ]
+}

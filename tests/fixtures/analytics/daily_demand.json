@@ -1,0 +1,37 @@
+[
+  {
+    "day_number": 1,
+    "day_name": "Sunday",
+    "total_trips": 12000
+  },
+  {
+    "day_number": 2,
+    "day_name": "Monday",
+    "total_trips": 13500
+  },
+  {
+    "day_number": 3,
+    "day_name": "Tuesday",
+    "total_trips": 14000
+  },
+  {
+    "day_number": 4,
+    "day_name": "Wednesday",
+    "total_trips": 14200
+  },
+  {
+    "day_number": 5,
+    "day_name": "Thursday",
+    "total_trips": 15100
+  },
+  {
+    "day_number": 6,
+    "day_name": "Friday",
+    "total_trips": 15400
+  },
+  {
+    "day_number": 7,
+    "day_name": "Saturday",
+    "total_trips": 15800
+  }
+]

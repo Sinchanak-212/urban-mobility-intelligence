@@ -35,9 +35,15 @@ export const DashboardLayout = () => {
               </span>
             </div>
             <div className="text-[11px] text-slate-400 font-mono flex items-center gap-2">
-              <span className="hidden md:inline">Last Spark Sync: {lastUpdated}</span>
-              <span className="px-2 py-0.5 rounded bg-slate-800/90 text-cyan-300 border border-slate-700/80 text-[10px]">
-                Demo Mode Active
+              <span className="hidden md:inline">Last API Sync: {lastUpdated}</span>
+              <span
+                className={`px-2 py-0.5 rounded border text-[10px] ${
+                  backendStatus.online
+                    ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                    : 'bg-rose-500/10 text-rose-300 border-rose-500/30'
+                }`}
+              >
+                {backendStatus.online ? 'FastAPI Live' : 'Backend Offline'}
               </span>
             </div>
           </div>

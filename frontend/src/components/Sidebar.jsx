@@ -172,8 +172,8 @@ export const Sidebar = ({ isOpen, onClose }) => {
               </div>
               <div className="flex justify-between">
                 <span>FastAPI:</span>
-                <span className={backendStatus.online ? 'text-emerald-400' : 'text-amber-400'}>
-                  {backendStatus.online ? 'Connected' : 'Mock Fallback'}
+                <span className={backendStatus.online ? 'text-emerald-400' : 'text-rose-400'}>
+                  {backendStatus.online ? 'Connected' : 'Offline'}
                 </span>
               </div>
             </div>

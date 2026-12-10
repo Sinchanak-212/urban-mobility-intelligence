@@ -1,0 +1,98 @@
+[
+  {
+    "pickup_hour": 0,
+    "total_trips": 1500
+  },
+  {
+    "pickup_hour": 1,
+    "total_trips": 1750
+  },
+  {
+    "pickup_hour": 2,
+    "total_trips": 2000
+  },
+  {
+    "pickup_hour": 3,
+    "total_trips": 2250
+  },
+  {
+    "pickup_hour": 4,
+    "total_trips": 2500
+  },
+  {
+    "pickup_hour": 5,
+    "total_trips": 2750
+  },
+  {
+    "pickup_hour": 6,
+    "total_trips": 3000
+  },
+  {
+    "pickup_hour": 7,
+    "total_trips": 3250
+  },
+  {
+    "pickup_hour": 8,
+    "total_trips": 3500
+  },
+  {
+    "pickup_hour": 9,
+    "total_trips": 3750
+  },
+  {
+    "pickup_hour": 10,
+    "total_trips": 4000
+  },
+  {
+    "pickup_hour": 11,
+    "total_trips": 4250
+  },
+  {
+    "pickup_hour": 12,
+    "total_trips": 4500
+  },
+  {
+    "pickup_hour": 13,
+    "total_trips": 4750
+  },
+  {
+    "pickup_hour": 14,
+    "total_trips": 5000
+  },
+  {
+    "pickup_hour": 15,
+    "total_trips": 5250
+  },
+  {
+    "pickup_hour": 16,
+    "total_trips": 5500
+  },
+  {
+    "pickup_hour": 17,
+    "total_trips": 5750
+  },
+  {
+    "pickup_hour": 18,
+    "total_trips": 6000
+  },
+  {
+    "pickup_hour": 19,
+    "total_trips": 4500
+  },
+  {
+    "pickup_hour": 20,
+    "total_trips": 3900
+  },
+  {
+    "pickup_hour": 21,
+    "total_trips": 3300
+  },
+  {
+    "pickup_hour": 22,
+    "total_trips": 2700
+  },
+  {
+    "pickup_hour": 23,
+    "total_trips": 2100
+  }
+]

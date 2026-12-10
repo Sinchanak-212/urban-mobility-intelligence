@@ -10,7 +10,16 @@ import {
   Legend
 } from 'recharts';
 
-export const HourlyDemandChart = ({ data }) => {
+export const HourlyDemandChart = ({ data = [] }) => {
+  const chartData = (Array.isArray(data) ? data : [])
+    .filter((item) => item && item.pickup_hour !== undefined && item.total_trips !== undefined)
+    .map((item) => ({
+      ...item,
+      hourLabel: `${String(item.pickup_hour).padStart(2, '0')}:00`,
+      total_trips: Number(item.total_trips) || 0,
+    }))
+    .sort((a, b) => Number(a.pickup_hour) - Number(b.pickup_hour));
+
   const formatYAxis = (tickItem) => {
     if (tickItem >= 1000000) return `${(tickItem / 1000000).toFixed(1)}M`;
     if (tickItem >= 1000) return `${(tickItem / 1000).toFixed(0)}k`;
@@ -33,7 +42,7 @@ export const HourlyDemandChart = ({ data }) => {
                   {entry.name}:
                 </span>
                 <span className="font-bold text-slate-100">
-                  {entry.value.toLocaleString()} trips
+                  {Number(entry.value ?? 0).toLocaleString()} trips
                 </span>
               </div>
             ))}
@@ -44,23 +53,27 @@ export const HourlyDemandChart = ({ data }) => {
     return null;
   };
 
+  if (chartData.length === 0) {
+    return (
+      <div className="w-full h-80 flex items-center justify-center text-sm text-slate-400">
+        Hourly demand data is not available.
+      </div>
+    );
+  }
+
   return (
     <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+        <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
           <defs>
-            <linearGradient id="colorWeekday" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.4} />
+            <linearGradient id="colorTotalHourly" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.45} />
               <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0.0} />
-            </linearGradient>
-            <linearGradient id="colorWeekend" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#a855f7" stopOpacity={0.4} />
-              <stop offset="95%" stopColor="#a855f7" stopOpacity={0.0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#1f2d42" vertical={false} />
           <XAxis
-            dataKey="hour"
+            dataKey="hourLabel"
             stroke="#64748b"
             tick={{ fill: '#94a3b8', fontSize: 11 }}
             axisLine={{ stroke: '#1f2d42' }}
@@ -79,21 +92,12 @@ export const HourlyDemandChart = ({ data }) => {
           />
           <Area
             type="monotone"
-            name="Weekday Demand"
-            dataKey="weekday"
+            name="Total Trips"
+            dataKey="total_trips"
             stroke="#0ea5e9"
             strokeWidth={2}
             fillOpacity={1}
-            fill="url(#colorWeekday)"
-          />
-          <Area
-            type="monotone"
-            name="Weekend Demand"
-            dataKey="weekend"
-            stroke="#a855f7"
-            strokeWidth={2}
-            fillOpacity={1}
-            fill="url(#colorWeekend)"
+            fill="url(#colorTotalHourly)"
           />
         </AreaChart>
       </ResponsiveContainer>
