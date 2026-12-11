@@ -16,11 +16,10 @@ from pyspark.sql.functions import (
 # --------------------------------------------------
 
 HDFS_BASE = (
-    "hdfs://localhost:9000/user/sinchu/"
-    "urban-mobility-intelligence"
+    "hdfs://localhost:9000/user/sinchu/urban-mobility"
 )
 
-TRIPS_PATH = f"{HDFS_BASE}/processed/trips_with_zones"
+TRIPS_PATH = f"{HDFS_BASE}/processed/diagnostic_dst_v2/cleaned_trips"
 ANOMALY_PATH = f"{HDFS_BASE}/analytics/anomaly_detection"
 
 OUTPUT_DIR = Path("data/outputs/analytics")
@@ -94,7 +93,7 @@ print(f"Total trips: {total_trips:,}")
 overview = {
     "total_trips": total_trips,
     "dataset": "NYC TLC HVFHV",
-    "period": "January 2025",
+    "period": "January-December 2025",
     "generated_at": datetime.now(timezone.utc).isoformat()
 }
 

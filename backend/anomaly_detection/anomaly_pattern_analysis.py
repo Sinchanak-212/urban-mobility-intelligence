@@ -19,8 +19,8 @@ spark = (
 
 # 2. Read anomaly-enriched data from HDFS
 input_path = (
-    "hdfs://localhost:9000/user/sinchu/"
-    "urban-mobility-intelligence/analytics/anomaly_detection"
+    "hdfs://localhost:9000/user/sinchu/urban-mobility/"
+    "analytics/anomaly_detection"
 )
 
 df = spark.read.parquet(input_path)
