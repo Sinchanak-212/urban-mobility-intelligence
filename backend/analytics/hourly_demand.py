@@ -12,8 +12,8 @@ spark = (
 )
 
 path = (
-    "hdfs://localhost:9000/user/sinchu/urban-mobility-intelligence/"
-    "processed/trips_with_zones"
+    "hdfs://localhost:9000/user/sinchu/urban-mobility/"
+    "processed/diagnostic_dst_v2/cleaned_trips"
 )
 
 # Read enriched trip data

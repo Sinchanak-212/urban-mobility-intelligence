@@ -20,8 +20,8 @@ spark = (
 
 # 2. Read enriched trip data from HDFS
 input_path = (
-    "hdfs://localhost:9000/user/sinchu/"
-    "urban-mobility-intelligence/processed/trips_with_zones"
+    "hdfs://localhost:9000/user/sinchu/urban-mobility/"
+    "processed/diagnostic_dst_v2/cleaned_trips"
 )
 
 df = spark.read.parquet(input_path)
@@ -100,8 +100,8 @@ print("\n========== ANOMALY DETECTION SUMMARY ==========")
 summary.show(truncate=False)
 # Save anomaly detection results to HDFS
 output_path = (
-    "hdfs://localhost:9000/user/sinchu/"
-    "urban-mobility-intelligence/analytics/anomaly_detection"
+    "hdfs://localhost:9000/user/sinchu/urban-mobility/"
+    "analytics/anomaly_detection"
 )
 
 df_flagged.write.mode("overwrite").parquet(output_path)
