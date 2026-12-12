@@ -1,0 +1,11 @@
+[
+    {
+        "valid_trips": 243548622,
+        "average_distance_miles": 5.03,
+        "average_duration_minutes": 19.88,
+        "median_distance_miles": 2.98,
+        "median_duration_minutes": 16.15,
+        "minimum_distance": 0.0,
+        "maximum_distance": 5380.78
+    }
+]

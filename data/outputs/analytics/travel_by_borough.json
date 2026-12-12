@@ -1,0 +1,32 @@
+[
+    {
+        "pickup_borough": "Queens",
+        "total_trips": 52882698,
+        "avg_distance_miles": 6.29,
+        "avg_duration_minutes": 21.27
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "total_trips": 90143585,
+        "avg_distance_miles": 5.15,
+        "avg_duration_minutes": 21.07
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "total_trips": 65302722,
+        "avg_distance_miles": 4.17,
+        "avg_duration_minutes": 18.88
+    },
+    {
+        "pickup_borough": "Bronx",
+        "total_trips": 31400236,
+        "avg_distance_miles": 4.34,
+        "avg_duration_minutes": 16.63
+    },
+    {
+        "pickup_borough": "Staten Island",
+        "total_trips": 3808996,
+        "avg_distance_miles": 5.21,
+        "avg_duration_minutes": 16.08
+    }
+]

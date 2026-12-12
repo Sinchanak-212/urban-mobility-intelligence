@@ -1,0 +1,107 @@
+[
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "East New York",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "East New York",
+        "total_trips": 849022
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "JFK Airport",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 820757
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "LaGuardia Airport",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 672783
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Canarsie",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Canarsie",
+        "total_trips": 527783
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Borough Park",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Borough Park",
+        "total_trips": 478321
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Crown Heights North",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Crown Heights North",
+        "total_trips": 395188
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Bay Ridge",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Bay Ridge",
+        "total_trips": 366926
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "Forest Hills",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "Forest Hills",
+        "total_trips": 338119
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "Jackson Heights",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "Jackson Heights",
+        "total_trips": 333686
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "Astoria",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "Astoria",
+        "total_trips": 331068
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "South Ozone Park",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "South Ozone Park",
+        "total_trips": 322639
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Times Sq/Theatre District",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 292123
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "South Ozone Park",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "JFK Airport",
+        "total_trips": 277379
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Park Slope",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Park Slope",
+        "total_trips": 272553
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Bushwick South",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Bushwick South",
+        "total_trips": 263499
+    }
+]

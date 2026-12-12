@@ -1,0 +1,42 @@
+[
+    {
+        "pickup_borough": "Manhattan",
+        "total_trips": 90143585,
+        "percentage": 37.01
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "total_trips": 65302722,
+        "percentage": 26.81
+    },
+    {
+        "pickup_borough": "Queens",
+        "total_trips": 52882698,
+        "percentage": 21.71
+    },
+    {
+        "pickup_borough": "Bronx",
+        "total_trips": 31400236,
+        "percentage": 12.89
+    },
+    {
+        "pickup_borough": "Staten Island",
+        "total_trips": 3808996,
+        "percentage": 1.56
+    },
+    {
+        "pickup_borough": "N/A",
+        "total_trips": 10367,
+        "percentage": 0.0
+    },
+    {
+        "pickup_borough": "EWR",
+        "total_trips": 13,
+        "percentage": 0.0
+    },
+    {
+        "pickup_borough": "Unknown",
+        "total_trips": 5,
+        "percentage": 0.0
+    }
+]

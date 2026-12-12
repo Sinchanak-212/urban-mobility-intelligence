@@ -1,0 +1,107 @@
+[
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "JFK Airport",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 820757
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "LaGuardia Airport",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 672783
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Times Sq/Theatre District",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 292123
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "South Ozone Park",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "JFK Airport",
+        "total_trips": 277379
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Midtown Center",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 244510
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Bushwick North",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Bushwick South",
+        "total_trips": 243141
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Williamsburg (North Side)",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Greenpoint",
+        "total_trips": 241392
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Bushwick South",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Bushwick North",
+        "total_trips": 235062
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Greenpoint",
+        "dropoff_borough": "Brooklyn",
+        "dropoff_zone": "Williamsburg (North Side)",
+        "total_trips": 227624
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "LaGuardia Airport",
+        "dropoff_borough": "Manhattan",
+        "dropoff_zone": "Times Sq/Theatre District",
+        "total_trips": 221479
+    },
+    {
+        "pickup_borough": "Bronx",
+        "pickup_zone": "Woodlawn/Wakefield",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 220147
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Times Sq/Theatre District",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "LaGuardia Airport",
+        "total_trips": 214602
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "South Jamaica",
+        "dropoff_borough": "Queens",
+        "dropoff_zone": "Jamaica",
+        "total_trips": 214089
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Clinton East",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 207198
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "East Chelsea",
+        "dropoff_borough": "N/A",
+        "dropoff_zone": "Outside of NYC",
+        "total_trips": 201004
+    }
+]

@@ -1,0 +1,105 @@
+{
+    "total_cross_borough_trips": 59587491,
+    "flows": [
+        {
+            "pickup_borough": "Manhattan",
+            "dropoff_borough": "Queens",
+            "total_trips": 9311173
+        },
+        {
+            "pickup_borough": "Manhattan",
+            "dropoff_borough": "Brooklyn",
+            "total_trips": 8146916
+        },
+        {
+            "pickup_borough": "Queens",
+            "dropoff_borough": "Manhattan",
+            "total_trips": 7555770
+        },
+        {
+            "pickup_borough": "Brooklyn",
+            "dropoff_borough": "Manhattan",
+            "total_trips": 7195182
+        },
+        {
+            "pickup_borough": "Brooklyn",
+            "dropoff_borough": "Queens",
+            "total_trips": 7003736
+        },
+        {
+            "pickup_borough": "Queens",
+            "dropoff_borough": "Brooklyn",
+            "total_trips": 6265043
+        },
+        {
+            "pickup_borough": "Manhattan",
+            "dropoff_borough": "Bronx",
+            "total_trips": 5257912
+        },
+        {
+            "pickup_borough": "Bronx",
+            "dropoff_borough": "Manhattan",
+            "total_trips": 5030909
+        },
+        {
+            "pickup_borough": "Bronx",
+            "dropoff_borough": "Queens",
+            "total_trips": 1129525
+        },
+        {
+            "pickup_borough": "Queens",
+            "dropoff_borough": "Bronx",
+            "total_trips": 1060470
+        },
+        {
+            "pickup_borough": "Brooklyn",
+            "dropoff_borough": "Bronx",
+            "total_trips": 405445
+        },
+        {
+            "pickup_borough": "Bronx",
+            "dropoff_borough": "Brooklyn",
+            "total_trips": 388810
+        },
+        {
+            "pickup_borough": "Staten Island",
+            "dropoff_borough": "Brooklyn",
+            "total_trips": 274516
+        },
+        {
+            "pickup_borough": "Brooklyn",
+            "dropoff_borough": "Staten Island",
+            "total_trips": 233793
+        },
+        {
+            "pickup_borough": "Manhattan",
+            "dropoff_borough": "Staten Island",
+            "total_trips": 124275
+        },
+        {
+            "pickup_borough": "Staten Island",
+            "dropoff_borough": "Manhattan",
+            "total_trips": 91207
+        },
+        {
+            "pickup_borough": "Staten Island",
+            "dropoff_borough": "Queens",
+            "total_trips": 50735
+        },
+        {
+            "pickup_borough": "Queens",
+            "dropoff_borough": "Staten Island",
+            "total_trips": 45902
+        },
+        {
+            "pickup_borough": "Staten Island",
+            "dropoff_borough": "Bronx",
+            "total_trips": 8392
+        },
+        {
+            "pickup_borough": "Bronx",
+            "dropoff_borough": "Staten Island",
+            "total_trips": 7780
+        }
+    ]
+}

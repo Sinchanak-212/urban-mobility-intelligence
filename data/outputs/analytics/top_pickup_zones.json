@@ -1,0 +1,77 @@
+[
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "LaGuardia Airport",
+        "total_pickups": 4922886
+    },
+    {
+        "pickup_borough": "Queens",
+        "pickup_zone": "JFK Airport",
+        "total_pickups": 4067907
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Crown Heights North",
+        "total_pickups": 3164751
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Times Sq/Theatre District",
+        "total_pickups": 2897861
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "East Village",
+        "total_pickups": 2897126
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Midtown Center",
+        "total_pickups": 2819849
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "East New York",
+        "total_pickups": 2718228
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Bushwick South",
+        "total_pickups": 2691644
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "TriBeCa/Civic Center",
+        "total_pickups": 2651326
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "East Chelsea",
+        "total_pickups": 2537315
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Union Sq",
+        "total_pickups": 2527140
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "West Chelsea/Hudson Yards",
+        "total_pickups": 2506319
+    },
+    {
+        "pickup_borough": "Brooklyn",
+        "pickup_zone": "Williamsburg (North Side)",
+        "total_pickups": 2443265
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Midtown South",
+        "total_pickups": 2424137
+    },
+    {
+        "pickup_borough": "Manhattan",
+        "pickup_zone": "Lower East Side",
+        "total_pickups": 2412209
+    }
+]
