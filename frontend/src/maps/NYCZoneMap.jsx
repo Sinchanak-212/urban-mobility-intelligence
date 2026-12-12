@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   MapContainer,
@@ -139,6 +140,7 @@ const HeatmapCanvasOverlay = ({ visible, zones, selectedBorough, timeScale = 1 }
 
 /**
  * Curved animated SVG O-D routes synced to Leaflet map projection.
+ * Route appearance and endpoint pins updated; existing interactions preserved.
  */
 const CurvedRoutesOverlay = ({
   visible,
@@ -167,7 +169,7 @@ const CurvedRoutesOverlay = ({
         0
       );
       const zoom = map.getZoom();
-      const zoomScale = Math.max(0.85, Math.min(1.45, 1 + (zoom - 11) * 0.12));
+      const zoomScale = Math.max(0.85, Math.min(1.3, 1 + (zoom - 11) * 0.1));
 
       const next = routes.map((route, idx) => {
         const p1 = map.latLngToContainerPoint([route.origin.lat, route.origin.lng]);
@@ -189,7 +191,7 @@ const CurvedRoutesOverlay = ({
         const my = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
 
         const ratio = maxTrips > 0 ? Number(route.total_trips || 0) / maxTrips : 0.4;
-        const strokeWidth = (2.6 + ratio * 4.4) * zoomScale;
+        const strokeWidth = (1.8 + ratio * 1.8) * zoomScale;
 
         const matchesBorough =
           !selectedBorough ||
@@ -200,6 +202,10 @@ const CurvedRoutesOverlay = ({
         return {
           ...route,
           idx,
+          originX: p1.x,
+          originY: p1.y,
+          destinationX: p2.x,
+          destinationY: p2.y,
           d: `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
           midX: mx,
           midY: my,
@@ -223,6 +229,22 @@ const CurvedRoutesOverlay = ({
 
   const hasActiveRoute = Boolean(selectedRouteKey || hoveredRoute);
 
+  // One pin per unique route endpoint.
+  const locationPins = [
+    ...new Map(
+      projectedRoutes.flatMap((route) => [
+        [
+          `${route.originX.toFixed(1)}-${route.originY.toFixed(1)}`,
+          { x: route.originX, y: route.originY }
+        ],
+        [
+          `${route.destinationX.toFixed(1)}-${route.destinationY.toFixed(1)}`,
+          { x: route.destinationX, y: route.destinationY }
+        ]
+      ])
+    ).values()
+  ];
+
   return (
     <>
       <svg
@@ -231,37 +253,68 @@ const CurvedRoutesOverlay = ({
         className="absolute inset-0 z-[430] pointer-events-none overflow-visible"
       >
         <defs>
+          <filter
+            id="umi-cyan-route-glow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+          >
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter
+            id="umi-red-pin-glow"
+            x="-100%"
+            y="-100%"
+            width="300%"
+            height="300%"
+          >
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
           <marker
             id="umi-route-arrow"
-            viewBox="0 0 10 10"
-            refX="7.5"
-            refY="5"
-            markerWidth="5.2"
-            markerHeight="5.2"
-            orient="auto-start-reverse"
+            viewBox="0 0 8 8"
+            refX="7"
+            refY="4"
+            markerWidth="4"
+            markerHeight="4"
+            markerUnits="userSpaceOnUse"
+            orient="auto"
           >
             <path
-              d="M 0.5 1.2 L 9 5 L 0.5 8.8 z"
-              fill="#FF9F43"
-              stroke="#0a0e17"
-              strokeWidth="1.1"
+              d="M 0 0 L 8 4 L 0 8 z"
+              fill="#25E6D0"
+              stroke="#073B3A"
+              strokeWidth="0.5"
               strokeLinejoin="round"
             />
           </marker>
+
           <marker
             id="umi-route-arrow-active"
-            viewBox="0 0 10 10"
-            refX="7.5"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
+            viewBox="0 0 8 8"
+            refX="7"
+            refY="4"
+            markerWidth="5"
+            markerHeight="5"
+            markerUnits="userSpaceOnUse"
+            orient="auto"
           >
             <path
-              d="M 0.5 1.2 L 9 5 L 0.5 8.8 z"
-              fill="#FFD166"
-              stroke="#0a0e17"
-              strokeWidth="1.1"
+              d="M 0 0 L 8 4 L 0 8 z"
+              fill="#B8FFF5"
+              stroke="#073B3A"
+              strokeWidth="0.5"
               strokeLinejoin="round"
             />
           </marker>
@@ -272,58 +325,65 @@ const CurvedRoutesOverlay = ({
           const isHovered = hoveredRoute?.key === route.key;
           const isEmphasized = isSelected || isHovered;
           const opacity = !route.matchesBorough
-            ? 0.18
+            ? 0.15
             : isEmphasized
-            ? 1
-            : hasActiveRoute
-            ? 0.42
-            : 0.78;
-          const coreColor = isEmphasized ? '#FFD166' : '#FF9F43';
-          const activeWidth = route.strokeWidth + (isEmphasized ? 2.4 : 0);
+              ? 1
+              : hasActiveRoute
+                ? 0.35
+                : 0.88;
+
+          const coreColor = isEmphasized ? '#B8FFF5' : '#25E6D0';
+          const activeWidth = route.strokeWidth + (isEmphasized ? 0.8 : 0);
 
           return (
             <g
               key={route.key}
               style={{ opacity, transition: 'opacity 180ms ease' }}
             >
-              {/* Subtle warm outer glow */}
+              {/* Subtle cyan outer glow */}
               <path
                 d={route.d}
                 fill="none"
-                stroke={coreColor}
-                strokeWidth={activeWidth + 6}
-                strokeOpacity={isEmphasized ? 0.32 : 0.14}
+                stroke="#25E6D0"
+                strokeWidth={activeWidth + 4}
+                strokeOpacity={isEmphasized ? 0.32 : 0.16}
                 strokeLinecap="round"
+                filter="url(#umi-cyan-route-glow)"
               />
-              {/* Dark contrasting outline for legibility on light/dark basemap tiles */}
+
+              {/* Dark contrasting outline */}
               <path
                 d={route.d}
                 fill="none"
-                stroke="#0a0e17"
-                strokeWidth={activeWidth + 2.8}
-                strokeOpacity={0.85}
+                stroke="#073B3A"
+                strokeWidth={activeWidth + 2}
+                strokeOpacity={0.8}
                 strokeLinecap="round"
               />
-              {/* Solid high-contrast orange route core */}
+
+              {/* Neon cyan route core */}
               <path
                 d={route.d}
                 fill="none"
                 stroke={coreColor}
                 strokeWidth={activeWidth}
-                strokeOpacity={0.95}
+                strokeOpacity={0.98}
                 strokeLinecap="round"
+                strokeLinejoin="round"
                 markerEnd={isEmphasized ? 'url(#umi-route-arrow-active)' : 'url(#umi-route-arrow)'}
               />
-              {/* Subtle animated directional flow pulse */}
+
+              {/* Subtle animated directional flow */}
               <path
                 d={route.d}
                 fill="none"
-                stroke="#FFF3D6"
-                strokeWidth={Math.max(1.3, activeWidth * 0.38)}
-                strokeOpacity={isEmphasized ? 0.95 : 0.65}
+                stroke="#D5FFF8"
+                strokeWidth={Math.max(0.7, activeWidth * 0.25)}
+                strokeOpacity={isEmphasized ? 0.9 : 0.55}
                 strokeLinecap="round"
                 className="route-flow-animated"
               />
+
               {/* Generous hit target for hover and click */}
               <path
                 d={route.d}
@@ -338,11 +398,39 @@ const CurvedRoutesOverlay = ({
             </g>
           );
         })}
+
+        {/* Glowing red pins at unique route endpoints */}
+        {locationPins.map((pin, index) => (
+          <g
+            key={`route-pin-${index}`}
+            transform={`translate(${pin.x}, ${pin.y})`}
+            filter="url(#umi-red-pin-glow)"
+            pointerEvents="none"
+          >
+            <circle
+              r="9"
+              fill="#FF334F"
+              opacity="0.15"
+            />
+            <path
+              d="M 0 -9 C -5 -9 -7 -5 -7 -1 C -7 4 0 11 0 11 C 0 11 7 4 7 -1 C 7 -5 5 -9 0 -9 Z"
+              fill="#FF334F"
+              stroke="#FF9AA8"
+              strokeWidth="1"
+            />
+            <circle
+              cx="0"
+              cy="-2"
+              r="2.4"
+              fill="#FFF1F2"
+            />
+          </g>
+        ))}
       </svg>
 
       {hoveredRoute && (
         <div
-          className="absolute z-[950] pointer-events-none -translate-x-1/2 -translate-y-full px-3 py-2 rounded-lg bg-[#0d1322]/95 border border-[#FF9F43]/60 shadow-2xl text-xs whitespace-nowrap"
+          className="absolute z-[950] pointer-events-none -translate-x-1/2 -translate-y-full px-3 py-2 rounded-lg bg-[#0d1322]/95 border border-[#25E6D0]/60 shadow-2xl text-xs whitespace-nowrap"
           style={{ left: hoveredRoute.midX, top: Math.max(40, hoveredRoute.midY - 8) }}
         >
           <div className="font-semibold text-white">
@@ -351,7 +439,7 @@ const CurvedRoutesOverlay = ({
           <div className="text-[11px] text-slate-400">
             {hoveredRoute.pickup_borough} &rarr; {hoveredRoute.dropoff_borough}
           </div>
-          <div className="text-[11px] font-mono text-[#FF9F43] font-bold mt-0.5">
+          <div className="text-[11px] font-mono text-[#25E6D0] font-bold mt-0.5">
             {formatCount(hoveredRoute.total_trips)} trips
           </div>
         </div>
@@ -414,8 +502,8 @@ export const NYCZoneMap = ({
     const boroughFiltered =
       selectedBorough && selectedBorough !== 'all'
         ? validZones.filter(
-            (z) => z.borough.toLowerCase() === selectedBorough.toLowerCase()
-          )
+          (z) => z.borough.toLowerCase() === selectedBorough.toLowerCase()
+        )
         : validZones;
     return buildHexDensityGrid(boroughFiltered);
   }, [layers.hexagons, validZones, selectedBorough]);
@@ -554,17 +642,17 @@ export const NYCZoneMap = ({
                     color: isHighlight
                       ? '#ffffff'
                       : layers.boroughs && selectedBorough !== 'all' && inSelectedBorough
-                      ? '#e2e8f0'
-                      : tier.stroke,
+                        ? '#e2e8f0'
+                        : tier.stroke,
                     weight: isHighlight ? 2.5 : hasPickups ? 1.75 : 1,
                     fillColor: hasPickups ? tier.color : '#38bdf8',
                     fillOpacity: dimmedByBorough
                       ? 0.16
                       : hasPickups
-                      ? isHighlight
-                        ? 0.95
-                        : 0.78
-                      : 0.35,
+                        ? isHighlight
+                          ? 0.95
+                          : 0.78
+                        : 0.35,
                   }}
                   eventHandlers={{
                     click: () => {
@@ -708,11 +796,11 @@ export const NYCZoneMap = ({
           {layers.routes && (
             <div className="space-y-1 pt-1 border-t border-slate-800/80">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-1 rounded-full bg-[#FF9F43] border border-[#0a0e17] inline-block shrink-0" />
+                <span className="w-5 h-1 rounded-full bg-[#25E6D0] inline-block shrink-0" />
                 <span>O-D Route (width = trip volume)</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-5 h-1 rounded-full bg-[#FFD166] inline-block shrink-0" />
+                <span className="w-5 h-1 rounded-full bg-[#B8FFF5] inline-block shrink-0" />
                 <span>Selected / Hovered Route &rarr;</span>
               </div>
             </div>
