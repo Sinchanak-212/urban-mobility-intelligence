@@ -147,6 +147,19 @@ export const mobilityApi = {
   async getAnomalies(params = {}) {
     return getJson('/api/anomalies/summary', params);
   },
+
+  // PAGE 6: Demand Forecasting
+  async getForecast({ granularity = 'daily', horizon } = {}) {
+    const params = { granularity };
+    if (horizon !== undefined && horizon !== null) {
+      params.horizon = horizon;
+    }
+    return getJson('/api/forecast', params);
+  },
+
+  async getForecastMetrics() {
+    return getJson('/api/forecast/metrics');
+  },
 };
 
 export default mobilityApi;

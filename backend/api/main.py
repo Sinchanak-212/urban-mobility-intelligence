@@ -2,8 +2,13 @@ import json
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+
+from backend.forecasting import (
+    generate_forecast_response,
+    get_forecast_metrics,
+)
 
 app = FastAPI(
     title="Urban Mobility Intelligence API",
@@ -131,3 +136,34 @@ def weekday_weekend():
 @app.get("/api/anomalies/summary")
 def anomaly_summary():
     return load_analytics("anomaly_summary.json")
+
+
+@app.get("/api/forecast")
+def demand_forecast(
+    granularity: str = Query("daily", description="Forecast granularity: 'daily' or 'hourly'"),
+    horizon: int | None = Query(None, description="Forecast horizon in days (7,14,30) or hours (24,48,72,168)"),
+):
+    try:
+        return generate_forecast_response(
+            analytics_dir=get_analytics_dir(),
+            granularity=granularity,
+            horizon=horizon,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=500, detail=f"Invalid JSON in analytics data: {exc}")
+
+
+@app.get("/api/forecast/metrics")
+def demand_forecast_metrics():
+    try:
+        return get_forecast_metrics(get_analytics_dir())
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=500, detail=f"Invalid JSON in analytics data: {exc}")
