@@ -20,7 +20,10 @@ HDFS_BASE = (
     "urban-mobility-intelligence"
 )
 
-TRIPS_PATH = f"{HDFS_BASE}/processed/trips_with_zones"
+TRIPS_PATH = (
+    "hdfs://localhost:9000/user/sinchu/"
+    "urban-mobility/processed/monthly_v1/cleaned_trips/*"
+)
 ANOMALY_PATH = f"{HDFS_BASE}/analytics/anomaly_detection"
 
 OUTPUT_DIR = Path("data/outputs/analytics")
@@ -42,6 +45,7 @@ spark = (
     .appName("UMI_Dashboard_Analytics_Export")
     .master("local[2]")
     .config("spark.driver.memory", "2g")
+    .config("spark.local.dir", "F:/spark_temp")
     .config("spark.hadoop.fs.defaultFS", "hdfs://localhost:9000")
     .getOrCreate()
 )
@@ -94,7 +98,7 @@ print(f"Total trips: {total_trips:,}")
 overview = {
     "total_trips": total_trips,
     "dataset": "NYC TLC HVFHV",
-    "period": "January 2025",
+    "period": "January–December 2025",
     "generated_at": datetime.now(timezone.utc).isoformat()
 }
 

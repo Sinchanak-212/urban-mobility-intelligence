@@ -194,8 +194,22 @@ export const DemandIntelligence = () => {
                     {dailyData.map((d, index) => (
                       <Cell
                         key={`cell-${index}`}
-                        fill={d.day === 'Saturday' || d.day === 'Friday' ? '#06b6d4' : '#1e293b'}
-                        stroke={d.day === 'Saturday' || d.day === 'Friday' ? '#38bdf8' : '#334155'}
+                        fill={
+                          d.day_name === 'Saturday' ||
+                          d.day_name === 'Friday' ||
+                          d.day === 'Saturday' ||
+                          d.day === 'Friday'
+                            ? '#06b6d4'
+                            : '#1e293b'
+                        }
+                        stroke={
+                          d.day_name === 'Saturday' ||
+                          d.day_name === 'Friday' ||
+                          d.day === 'Saturday' ||
+                          d.day === 'Friday'
+                            ? '#38bdf8'
+                            : '#334155'
+                        }
                       />
                     ))}
                   </Bar>
@@ -263,21 +277,21 @@ export const DemandIntelligence = () => {
             </thead>
             <tbody className="divide-y divide-slate-800/60 font-mono">
               {(activeZoneList ?? []).map((z, index) => (
-                <tr key={z.id} className="hover:bg-slate-800/40 transition-colors">
+                <tr key={z.id ?? `${z.pickup_zone || z.name}-${index}`} className="hover:bg-slate-800/40 transition-colors">
                   <td className="py-3 px-3">
                     <span className="w-5 h-5 rounded bg-slate-800 text-cyan-400 font-bold inline-flex items-center justify-center text-[10px]">
                       {index + 1}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-slate-500">#{z.id}</td>
-                  <td className="py-3 px-3 font-sans font-bold text-slate-200">{z.name}</td>
+                  <td className="py-3 px-3 text-slate-500">#{z.id ?? index + 1}</td>
+                  <td className="py-3 px-3 font-sans font-bold text-slate-200">{z.pickup_zone || z.name || 'Unknown'}</td>
                   <td className="py-3 px-3">
                     <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 font-sans">
-                      {z.borough}
+                      {z.pickup_borough || z.borough || 'Unknown'}
                     </span>
                   </td>
                   <td className="py-3 px-3 text-right text-slate-100 font-bold">{(z.total_pickups ?? 0).toLocaleString()}</td>
-                  <td className="py-3 px-3 text-right text-cyan-400 font-medium">{z.share}</td>
+                  <td className="py-3 px-3 text-right text-cyan-400 font-medium">{z.share ?? '—'}</td>
                   <td className="py-3 px-3 text-right text-slate-400">Not available</td>
                 </tr>
               ))}

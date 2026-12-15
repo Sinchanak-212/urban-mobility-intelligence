@@ -11,6 +11,12 @@ import {
 } from 'recharts';
 
 export const HourlyDemandChart = ({ data }) => {
+  const safeData = Array.isArray(data) ? data : [];
+  const hasSplit = safeData.length > 0 && safeData[0].weekday !== undefined && safeData[0].weekend !== undefined;
+  const chartData = safeData.map((d) => ({
+    ...d,
+    hour: d.hour ?? `${String(d.pickup_hour ?? 0).padStart(2, '0')}:00`,
+  }));
   const formatYAxis = (tickItem) => {
     if (tickItem >= 1000000) return `${(tickItem / 1000000).toFixed(1)}M`;
     if (tickItem >= 1000) return `${(tickItem / 1000).toFixed(0)}k`;
@@ -47,7 +53,7 @@ export const HourlyDemandChart = ({ data }) => {
   return (
     <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+        <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
           <defs>
             <linearGradient id="colorWeekday" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.4} />
@@ -77,24 +83,38 @@ export const HourlyDemandChart = ({ data }) => {
             align="right"
             wrapperStyle={{ paddingBottom: '12px', fontSize: '12px' }}
           />
-          <Area
-            type="monotone"
-            name="Weekday Demand"
-            dataKey="weekday"
-            stroke="#0ea5e9"
-            strokeWidth={2}
-            fillOpacity={1}
-            fill="url(#colorWeekday)"
-          />
-          <Area
-            type="monotone"
-            name="Weekend Demand"
-            dataKey="weekend"
-            stroke="#a855f7"
-            strokeWidth={2}
-            fillOpacity={1}
-            fill="url(#colorWeekend)"
-          />
+          {hasSplit ? (
+            <>
+              <Area
+                type="monotone"
+                name="Weekday Demand"
+                dataKey="weekday"
+                stroke="#0ea5e9"
+                strokeWidth={2}
+                fillOpacity={1}
+                fill="url(#colorWeekday)"
+              />
+              <Area
+                type="monotone"
+                name="Weekend Demand"
+                dataKey="weekend"
+                stroke="#a855f7"
+                strokeWidth={2}
+                fillOpacity={1}
+                fill="url(#colorWeekend)"
+              />
+            </>
+          ) : (
+            <Area
+              type="monotone"
+              name="Total Trips"
+              dataKey="total_trips"
+              stroke="#0ea5e9"
+              strokeWidth={2}
+              fillOpacity={1}
+              fill="url(#colorWeekday)"
+            />
+          )}
         </AreaChart>
       </ResponsiveContainer>
     </div>

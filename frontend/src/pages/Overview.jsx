@@ -70,7 +70,7 @@ export const Overview = () => {
   }, [dateRange, borough, provider, refreshKey]);
 
   if (isLoading && !data) {
-    return <Loading message="Loading January 2025 mobility analytics..." />;
+    return <Loading message="Loading mobility analytics..." />;
   }
 
   if (error && !data) {
@@ -98,7 +98,7 @@ export const Overview = () => {
               Overview Dashboard
             </h1>
             <Badge variant="primary" size="sm">
-              {overview.period || 'January 2025'}
+              {overview.period || '2025'}
             </Badge>
           </div>
 
@@ -119,7 +119,7 @@ export const Overview = () => {
         <KPICard
           title="Total Trips"
           value={formatNumber(overview.total_trips)}
-          subtitle="January 2025 trip records"
+          subtitle="Cleaned trip records"
           icon={Car}
           accentColor="cyan"
           tooltip="Total records in the NYC TLC HVFHV dataset."
@@ -159,7 +159,7 @@ export const Overview = () => {
         <div className="lg:col-span-2">
           <ChartCard
             title="Daily Trip Volume"
-            subtitle="Trip distribution by day of the week — January 2025"
+            subtitle="Trip distribution by day of the week"
             icon={BarChart2}
             badge={<Badge variant="primary" size="xs">Spark SQL Analytics</Badge>}
           >
@@ -215,7 +215,7 @@ export const Overview = () => {
           <h3 className="text-base font-semibold text-slate-100">
             Dataset Insights
           </h3>
-          <Badge variant="indigo" size="xs">January 2025</Badge>
+          <Badge variant="indigo" size="xs">2025</Badge>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
